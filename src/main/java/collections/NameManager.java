@@ -1,4 +1,5 @@
 
+
 package collections;
 
 import java.util.ArrayList;
@@ -6,29 +7,10 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Manages a List of names.
- *
- * Your task in Issue #1:
- * 1. Complete addName(String name) to add non-null names to the list.
- * 2. Complete printNames() to iterate over the list and print each name.
- * 3. Complete removeLongNames() to safely remove any name longer than 15 characters
- *    using an Iterator (avoiding ConcurrentModificationException).
- *
- * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
- */
 public class NameManager {
 
-    /**
-     * List of stored names.
-     */
     private List<String> names = new ArrayList<>();
 
-    /**
-     * Adds a name to the list.
-     *
-     * @param name the name to be added
-     */
     public void addName(String name) {
         if (name != null) {
             names.add(name);
@@ -44,9 +26,6 @@ public class NameManager {
         return Collections.unmodifiableList(names);
     }
 
-    /**
-     * Prints all the names in the list.
-     */
     public void printNames() {
         System.out.println("\nNames List is as follows : \n--------------------------\n");
 
@@ -55,18 +34,14 @@ public class NameManager {
         }
     }
 
-    /**
-     * Removes any names from the list that are more than 15 characters in length.
-     * Uses an Iterator to safely remove elements during traversal.
-     */
     public void removeLongNames() {
-        Iterator<String> iter = names.iterator();
+        Iterator<String> iterator = names.iterator();
 
-        while (iter.hasNext()) {
-            String name = iter.next();
+        while (iterator.hasNext()) {
+            String name = iterator.next();
 
             if (name.length() > 15) {
-                iter.remove();
+                iterator.remove();
             }
         }
     }
