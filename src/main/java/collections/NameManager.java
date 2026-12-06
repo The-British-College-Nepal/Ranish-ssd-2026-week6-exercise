@@ -1,4 +1,5 @@
 
+
 package collections;
 
 import java.util.ArrayList;
@@ -16,7 +17,18 @@ public class NameManager {
         }
     }
 
+    /**
+     * Returns an unmodifiable view of the stored names.
+     *
+     * @return list of currently stored names
+     */
+    public List<String> getNames() {
+        return Collections.unmodifiableList(names);
+    }
+
     public void printNames() {
+        System.out.println("\nNames List is as follows : \n--------------------------\n");
+
         for (String name : names) {
             System.out.println(name);
         }
@@ -32,9 +44,5 @@ public class NameManager {
                 iterator.remove();
             }
         }
-    }
-
-    public List<String> getNames() {
-        return Collections.unmodifiableList(names);
     }
 }
